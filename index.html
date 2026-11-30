@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klaudio Tsipi Photography</title>
+<meta name="description" content="Klaudio Tsipi Photography — ερασιτέχνης φωτογράφος από τη Θεσσαλονίκη. Γάμοι, φύση & τοπία, αεροπορία και πορτρέτα.">
+<meta property="og:title" content="Klaudio Tsipi Photography">
+<meta property="og:description" content="Αποτυπώνοντας στιγμές, οπτικές και ιστορίες.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, cinematic, confident — pictures first, few words
+   IDEA: a darkened gallery wall; prints lit from above
+   PICTURE: full-screen hero frame, then a large asymmetric editorial grid
+   COLOUR and TYPE: charcoal #111, black, warm grey #8a837b, bone text; Cormorant Garamond + Inter
+   LAYOUT: hero, portfolio with filters, about + equipment, contact, footer */
+:root{color-scheme:dark;--bg:#0f0f0e;--bg2:#171615;--ink:#ece7e1;--mute:#8f8880;--line:#2a2826;--warm:#b9ab9a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,52px)}
+p{margin:0 0 14px;max-width:60ch}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--warm);outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:50;background:var(--ink);color:var(--bg);padding:8px 14px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(5vw,18px)}
+.sec{padding:clamp(72px,11vw,140px) 0}
+.kicker{font-size:13px;color:var(--warm);margin-bottom:14px;display:block}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(15,15,14,.88);backdrop-filter:blur(10px);border-color:var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:22px;text-decoration:none;letter-spacing:.02em}
+.menu{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-size:14px;color:var(--mute);padding:10px 0;transition:color .3s}
+.menu a:hover,.menu a.on{color:var(--ink)}
+.burger{display:none;background:none;border:0;color:var(--ink);width:44px;height:44px;cursor:pointer;font:400 14px Inter}
+@media(max-width:700px){
+ .burger{display:block}
+ .menu{position:fixed;inset:70px 0 auto;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,18px) 18px;display:none}
+ .menu.open{display:flex}.menu a{display:block;padding:12px 0;font-size:16px}
+}
+
+/* placeholder frame */
+.ph{position:relative;background:var(--bg2);overflow:hidden;display:block;width:100%;height:100%}
+.ph::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#2a2724 0%,#161514 70%)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .lbl{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:6px;color:#6f6962;font-size:13px;padding:12px}
+.ph .lbl svg{margin:0 auto;opacity:.6}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;display:grid;place-items:center;text-align:center}
+.hero .ph{position:absolute;inset:0}
+.hero .ph .lbl{place-content:end center;padding-bottom:28px}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.15) 40%,rgba(15,15,14,.95));pointer-events:none}
+.hero-in{position:relative;z-index:2;padding:0 18px}
+.hero h1{font-size:clamp(52px,11vw,132px);letter-spacing:.06em;font-weight:400}
+.hero .sub2{font-size:clamp(13px,1.6vw,16px);letter-spacing:.6em;margin:10px 0 26px;padding-left:.6em;color:var(--warm)}
+.hero p{margin:0 auto 36px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,2.4vw,26px);color:#d6cfc7}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 30px;border:1px solid rgba(236,231,225,.55);color:var(--ink);text-decoration:none;font:400 14px Inter;background:none;cursor:pointer;transition:background .35s,color .35s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.fade{animation:up 1.4s cubic-bezier(.2,.7,.2,1) both}.fade.d2{animation-delay:.25s}.fade.d3{animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+
+/* portfolio */
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.filters{display:flex;flex-wrap:wrap;gap:4px 22px}
+.filters button{background:none;border:0;border-bottom:1px solid transparent;color:var(--mute);font:400 14px Inter;padding:10px 0;cursor:pointer;transition:color .3s,border-color .3s}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed=true]{color:var(--ink);border-color:var(--warm)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(110px,11vw,150px);grid-auto-flow:dense;gap:clamp(10px,1.4vw,18px)}
+.item{grid-column:span 4;grid-row:span 3;cursor:zoom-in;border:0;padding:0;background:none;color:inherit;text-align:left;position:relative;opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}
+.item.in{opacity:1;transform:none}
+.item.wide{grid-column:span 8;grid-row:span 4}.item.tall{grid-row:span 5}.item.big{grid-column:span 6;grid-row:span 4}
+.item .ph::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .4s}
+.item:hover .ph::after{background:rgba(0,0,0,.25)}
+.item .cap{position:absolute;left:16px;bottom:14px;z-index:2;font-size:13px;color:var(--ink);opacity:0;transform:translateY(6px);transition:.4s}
+.item:hover .cap,.item:focus-visible .cap{opacity:1;transform:none}
+@media(max-width:900px){.item,.item.big{grid-column:span 6;grid-row:span 3}.item.wide{grid-column:span 12;grid-row:span 4}.item.tall{grid-column:span 6;grid-row:span 4}}
+@media(max-width:560px){.grid{grid-auto-rows:120px}.item,.item.big,.item.tall{grid-column:span 12;grid-row:span 3}.item.wide{grid-row:span 3}.item .cap{opacity:1;transform:none}}
+.note{font-size:13px;color:var(--mute);margin-top:26px}
+
+/* about */
+.about{background:var(--bg2)}
+.ab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,110px);align-items:center}
+.ab .portrait{aspect-ratio:4/5}
+.ab h2{margin-bottom:28px}
+.ab p{color:#cfc8c0}
+.gear{margin-top:40px;border-top:1px solid var(--line)}
+.gear h3{font-size:26px;margin:28px 0 12px}
+.gear ul{list-style:none;margin:0;padding:0}
+.gear li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.gear li span{color:var(--mute);font-size:13px;white-space:nowrap}
+@media(max-width:800px){.ab{grid-template-columns:1fr}.ab .portrait{max-width:420px}}
+
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,110px)}
+.ct h2{margin-bottom:22px}
+.links{margin-top:34px;display:grid;gap:18px}
+.links div{display:grid;gap:2px}.links small{color:var(--mute);font-size:13px}
+.links a{font-family:"Cormorant Garamond",serif;font-size:26px;text-decoration:none;border-bottom:1px solid var(--line);justify-self:start;transition:border-color .3s}
+.links a:hover{border-color:var(--warm)}
+form{display:grid;gap:22px}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+input,textarea{background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:300 16px Inter;padding:10px 0;min-height:44px;resize:vertical;transition:border-color .3s}
+input:focus,textarea:focus{outline:0;border-color:var(--warm)}
+form .btn{justify-self:start}
+#ok{font-size:14px;color:var(--warm);min-height:1em}
+@media(max-width:800px){.ct{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:40;background:rgba(8,8,8,.97);display:none;grid-template-rows:auto 1fr auto;opacity:0;transition:opacity .4s}
+.lb.open{display:grid}.lb.show{opacity:1}
+.lb-top,.lb-bot{display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,14px);font-size:13px;color:var(--mute)}
+.lb-stage{position:relative;display:grid;place-items:center;padding:0 max(7vw,56px)}
+.lb-stage .ph{width:min(100%,1200px);height:min(78vh,800px)}
+.lb-stage .ph img{object-fit:contain}
+.lb button{background:none;border:0;color:var(--ink);cursor:pointer;min-width:44px;min-height:44px;font:300 14px Inter}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);font-size:30px;font-family:"Cormorant Garamond",serif}
+.lb .prev{left:max(1vw,4px)}.lb .next{right:max(1vw,4px)}
+.lb-cap{font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--ink)}
+</style>
+</head>
+<body>
+<a class="skip" href="#portfolio">Μετάβαση στο portfolio</a>
+
+<header id="hdr"><nav class="wrap" aria-label="Κύριο μενού">
+  <a class="logo" href="#home">Klaudio Tsipi</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Μενού</button>
+  <ul class="menu" id="menu">
+    <li><a href="#home">Αρχική</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#about">Σχετικά</a></li>
+    <li><a href="#contact">Επικοινωνία</a></li>
+  </ul>
+</nav></header>
+
+<main>
+<section class="hero" id="home">
+  <!-- HERO IMAGE: replace the src below with your own photo, e.g. images/hero.jpg -->
+  <div class="ph" data-src="" data-label="Κεντρική φωτογραφία — βάλε εδώ την καλύτερή σου"></div>
+  <div class="hero-in">
+    <h1 class="fade">KLAUDIO TSIPI</h1>
+    <div class="sub2 fade d2">PHOTOGRAPHY</div>
+    <p class="fade d2">Αποτυπώνοντας στιγμές, οπτικές και ιστορίες.</p>
+    <a class="btn fade d3" href="#portfolio">Δείτε το Portfolio <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="sec" id="portfolio" aria-labelledby="pt">
+  <div class="wrap">
+    <div class="phead">
+      <div><span class="kicker">Επιλεγμένη δουλειά</span><h2 id="pt">Portfolio</h2></div>
+      <div class="filters" id="filters" role="group" aria-label="Φίλτρο κατηγορίας"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Τα πλαίσια είναι προσωρινά και περιμένουν τις φωτογραφίες σου.</p>
+  </div>
+</section>
+
+<section class="sec about" id="about" aria-labelledby="at">
+  <div class="wrap ab">
+    <div class="portrait"><div class="ph" data-src="" data-label="Δικό σου πορτρέτο ή φωτογραφία από τα παρασκήνια"></div></div>
+    <div>
+      <span class="kicker">Σχετικά με μένα</span>
+      <h2 id="at">Ένας φωτογράφος που μαθαίνει συνεχώς.</h2>
+      <p>Είμαι ο Κλάουντιο Τσίπι, ερασιτέχνης φωτογράφος από τη Θεσσαλονίκη. Η φωτογραφία ξεκίνησε από περιέργεια και έγινε αυτό που πιάνω σε κάθε ελεύθερη ώρα: ένας γάμος, ένα ήσυχο τοπίο, ένα αεροπλάνο στην προσγείωση, ένα πρόσωπο στο σωστό φως.</p>
+      <p>Δεν είμαι καταξιωμένος επαγγελματίας και δεν το παριστάνω. Φωτογραφίζω συχνά, μελετάω τη δουλειά φωτογράφων που θαυμάζω και μαθαίνω κάτι από κάθε φωτογράφιση. Αυτό που φέρνω είναι φροντίδα, υπομονή και μάτι για τη στιγμή.</p>
+      <div class="gear">
+        <h3>Εξοπλισμός</h3>
+        <ul>
+          <li>Nikon Z30 <span>Σώμα μηχανής</span></li>
+          <li>Nikkor Z DX 16–50mm <span>Βασικός zoom</span></li>
+          <li>Nikkor Z DX 50–250mm <span>Τηλεφακός zoom</span></li>
+          <li>TTArtisan 50mm f/1.2 <span>Φωτεινός σταθερός</span></li>
+          <li>Godox iT32 <span>Φλας</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact" aria-labelledby="ctt">
+  <div class="wrap ct">
+    <div>
+      <span class="kicker">Επικοινωνία</span>
+      <h2 id="ctt">Ας φτιάξουμε κάτι μαζί.</h2>
+      <p style="color:#cfc8c0">Για συνεργασίες, βοήθεια σε φωτογράφιση ή απλώς για κουβέντα γύρω από τη φωτογραφία.</p>
+      <div class="links">
+        <!-- EDIT: put your real email and Instagram here -->
+        <div><small>Email</small><a href="mailto:klaudiotsipi@gmail.com">klaudiotsipi@gmail.com</a></div>
+        <div><small>Instagram</small><a href="https://instagram.com/klaudio_ts" target="_blank" rel="noopener">@klaudio_ts</a></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <label>Όνομα<input id="fn" name="name" autocomplete="name" required></label>
+      <label>Email<input id="fe" name="email" type="email" autocomplete="email" required></label>
+      <label>Μήνυμα<textarea id="fm" name="message" rows="4" required></textarea></label>
+      <button class="btn" type="submit">Αποστολή</button>
+      <p id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Klaudio Tsipi Photography</span><span>Θεσσαλονίκη</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Προβολή φωτογραφίας">
+  <div class="lb-top"><span id="lbCount"></span><button id="lbClose" aria-label="Κλείσιμο">Κλείσιμο ✕</button></div>
+  <div class="lb-stage">
+    <button class="nav prev" id="lbPrev" aria-label="Προηγούμενη">‹</button>
+    <div class="ph" id="lbImg"></div>
+    <button class="nav next" id="lbNext" aria-label="Επόμενη">›</button>
+  </div>
+  <div class="lb-bot"><span class="lb-cap" id="lbCap"></span><span id="lbCat"></span></div>
+</div>
+
+<script src="photos.js"></script>
+<script>
+{
+/* Οι φωτογραφίες έρχονται αυτόματα από το photos.js (το φτιάχνει το update-photos.bat).
+   Ονόματα κατηγοριών ανά φάκελο — άλλαξέ τα εδώ αν θέλεις: */
+const names={wedding:'Γάμοι',portrait:'Πορτρέτα',details:'Λεπτομέρειες',nature:'Φύση & Τοπία',aviation:'Αεροπορία',cars:'Αυτοκίνητα'};
+const order=['wedding','portrait','nature','aviation','cars','details'];
+const sizes=['wide','','tall','','big','','','tall','wide','','',''];
+const raw=Array.isArray(window.PHOTOS)?window.PHOTOS:[];
+const photos=raw.map((p,i)=>({cat:names[p.cat]||p.cat,key:p.cat,title:names[p.cat]||p.cat,src:p.src,size:sizes[i%sizes.length]}));
+const keys=[...new Set(raw.map(p=>p.cat))].sort((x,y)=>(order.indexOf(x)+99)%99-(order.indexOf(y)+99)%99);
+const cats=['All',...keys.map(k=>names[k]||k)];
+if(!photos.length)photos.push(...['Γάμοι','Φύση & Τοπία','Αεροπορία','Πορτρέτα','Αυτοκίνητα','Λεπτομέρειες'].map((c,i)=>({cat:c,title:c,src:'',size:sizes[i]})));
+if(!raw.length)cats.push('Γάμοι','Φύση & Τοπία','Αεροπορία','Πορτρέτα','Αυτοκίνητα','Λεπτομέρειες');
+if(raw.length)document.querySelector('.note').remove();
+const hero=document.querySelector('.hero .ph');if(window.HERO)hero.dataset.src=window.HERO;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="6" width="18" height="13" rx="1"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>';
+const frame=(src,label,alt)=>src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`:`<span class="lbl">${icon}<span>${esc(label)}</span></span>`;
+document.querySelectorAll('.ph[data-label]').forEach(p=>p.innerHTML=frame(p.dataset.src,p.dataset.label,'Φωτογραφία Klaudio Tsipi'));
+
+let cur='All',list=[],idx=0;
+const F=document.getElementById('filters'),G=document.getElementById('grid');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const render=()=>{
+ F.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}">${esc(c==='All'?'Όλα':c)}</button>`).join('');
+ list=photos.filter(p=>cur==='All'||p.cat===cur);
+ G.innerHTML=list.map((p,i)=>`<button type="button" class="item ${esc(p.size)}" data-i="${i}" aria-label="Άνοιγμα ${esc(p.title)}"><span class="ph">${frame(p.src,p.title,p.title)}</span><span class="cap">${esc(p.title)}</span></button>`).join('');
+ G.querySelectorAll('.item').forEach((el,i)=>{el.style.transitionDelay=(i%6)*60+'ms';io.observe(el)});
+};
+F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.textContent;cur=t==='Όλα'?'All':t;render()});
+render();
+
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+let last=null;
+const show=()=>{const p=list[idx];lbImg.innerHTML=frame(p.src,p.title,p.title);document.getElementById('lbCap').textContent=p.title;document.getElementById('lbCat').textContent=p.cat;document.getElementById('lbCount').textContent=`${idx+1} / ${list.length}`};
+const open=i=>{idx=i;last=document.activeElement;show();lb.classList.add('open');requestAnimationFrame(()=>lb.classList.add('show'));document.body.style.overflow='hidden';document.getElementById('lbClose').focus()};
+const close=()=>{lb.classList.remove('show');setTimeout(()=>lb.classList.remove('open'),300);document.body.style.overflow='';last&&last.focus()};
+const step=d=>{idx=(idx+d+list.length)%list.length;show()};
+G.addEventListener('click',e=>{const it=e.target.closest('.item');if(it)open(+it.dataset.i)});
+document.getElementById('lbClose').addEventListener('click',close);
+document.getElementById('lbPrev').addEventListener('click',()=>step(-1));
+document.getElementById('lbNext').addEventListener('click',()=>step(1));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-stage'))close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d<0?1:-1)});
+
+const hdr=document.getElementById('hdr');
+const onScroll=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+const links=[...menu.querySelectorAll('a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['home','portfolio','about','contact'].forEach(id=>so.observe(document.getElementById(id)));
+
+document.getElementById('form').addEventListener('submit',e=>{
+ e.preventDefault();const ok=document.getElementById('ok');
+ const n=document.getElementById('fn').value.trim(),m=document.getElementById('fe').value.trim(),t=document.getElementById('fm').value.trim();
+ if(!n||!/^\S+@\S+\.\S+$/.test(m)||!t){ok.textContent='Συμπλήρωσε όνομα, σωστό email και μήνυμα.';return}
+ ok.textContent='Ευχαριστώ! Το μήνυμα είναι έτοιμο. (Η φόρμα θα στέλνει email μόλις συνδεθεί με το Formspree.)';e.target.reset();
+});
+}
+</script>
+</body>
+</html>
